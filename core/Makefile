@@ -4054,6 +4054,7 @@ endef
 
 $(eval $(call write-partition-file-list,$(systemimage_intermediates)/file_list.txt,$(TARGET_OUT),$(FULL_SYSTEMIMAGE_DEPS),$(if $(filter true,$(USE_BUILD_TIME_DEXOPT)),_:$(TARGET_OUT):$(DEXOPT_SYSTEM_COMPILED_ZIP))))
 
+ifeq ($(USE_SOONG_DEFINED_SYSTEM_IMAGE),true)
 ifneq ($(PRODUCT_SOONG_DEFINED_SYSTEM_IMAGE),)
 file_list_diff := $(HOST_OUT_EXECUTABLES)/file_list_diff$(HOST_EXECUTABLE_SUFFIX)
 system_file_diff_timestamp := $(systemimage_intermediates)/file_diff.timestamp
@@ -4091,6 +4092,7 @@ $(system_file_diff_timestamp): \
 	touch $@
 
 $(BUILT_SYSTEMIMAGE): $(system_file_diff_timestamp)
+endif
 endif
 
 # Used by soong sandwich to request the staging dir be built
